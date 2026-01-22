@@ -58,7 +58,7 @@ Only after these preconditions are met should menu testing begin.
 
 ---
 
-### C. Promotional / Newsletter Slide-in Modal (Conditional)
+### C. Promotional / Newsletter Slide-in Modal
 
 Observation:
 
@@ -122,7 +122,7 @@ Test setup:
 Risk: menu structure/labels change per locale.
 Test setup:
 
-- Run menu tests in at least 2 languages (e.g. EN + DE).
+- Run menu tests in at least 2 languages.
 - Ensure language switching does not break menu layout/navigation.
 
 ### 4.3 Desktop vs Mobile
@@ -178,28 +178,40 @@ This ensures the menu test remains stable and meaningful even when UI wording ch
 ## 6. TEST DESIGN APPROACH (Not Testing Everything)
 
 This assessment does not require testing every menu link.
-Instead, I would use a risk-based sampling approach:
+Instead, I used a **risk-based sampling approach**, focusing on validating the most critical navigation behaviors that would impact a user’s ability to browse products.
 
-### What I would test for this Assessment (Mobile Safari Focus)
+### What Was Automated for This Assessment (Desktop Safari Focus)
 
-Given that the majority of users access the site via mobile Safari, the primary focus is the mobile navigation experience:
+For the automated portion of this assessment, I focused on **desktop Safari navigation**, as it allows clear validation of menu and submenu behavior without interference from mobile-specific overlays.
 
-- Hamburger menu opens correctly on tap
-- Hamburger menu closes correctly (close icon or outside tap)
-- Default menu section (e.g. Ladies) loads correctly
-- Switching between Ladies and Men updates menu content correctly
-- Menu sections (Categories / Collections) expand and collapse correctly
-- One representative submenu item navigates successfully to its destination page
+The automated test validates the following:
 
-These checks validate the core navigation behavior without testing every menu link.
+- Main navigation menu is visible and accessible on desktop
+- Hovering over a main menu item reveals its corresponding submenu (mega menu)
+- Submenu container renders correctly after hover interaction
+- One representative submenu link is clickable
+- Clicking a submenu link successfully navigates the user away from the homepage
+
+This approach confirms that the primary navigation mechanism works end-to-end while avoiding brittle, content-heavy assertions.
 
 ---
 
 ## 7. SUCCESS CRITERIA
 
-Test run should provide confidence that:
+The test is considered successful when the following conditions are met:
 
-- menu is usable across desktop and mobile
-- cookie banner and language do not block core navigation
-- search and key navigation routes work
-- failures are clear and actionable
+- The homepage loads successfully without blocking navigation
+- The main navigation menu is visible and accessible on desktop Safari
+- Hovering over a main menu item consistently reveals the corresponding submenu
+- The submenu remains interactive long enough for user interaction
+- At least one representative submenu link can be clicked successfully
+- No critical UI errors occur during the interaction flow
+
+When these criteria are met, we can be confident that users are able to discover and access product categories through the primary navigation menu.
+
+Any failure in these areas should clearly indicate whether the issue is related to:
+
+- Menu visibility
+- Hover interaction
+- Submenu rendering
+- Navigation integrity
