@@ -78,83 +78,7 @@ Purpose:
 
 ---
 
-## 3. WHAT “FULLY COVERED MENU” MEANS
-
-Menu is considered fully covered when we validate these areas:
-
-### A. Accessibility / Reachability
-
-- Menu can be accessed on both desktop and mobile
-- Cookie banner does not block menu interactions
-
-### B. Functional Behavior
-
-- Desktop: Main menu opens correctly via hover and displays all sub-menu sections
-- Mobile: Hamburger menu opens and closes correctly
-- Mobile: Menu sections expand/collapse correctly inside the hamburger menu
-- Menu can be closed (outside click, escape key on desktop, back button on mobile)
-- Search is accessible and usable from the header (desktop and mobile)
-
-### C. Navigation Integrity
-
-- Key menu links navigate to correct pages successfully
-- No broken navigation (404 or blank page)
-
-### D. Internationalization (Languages)
-
-- Switching language does not break the menu
-- Menu labels update correctly for selected language (or routing respects locale)
-
----
-
-## 4. KEY AREAS TO CONSIDER (as risk points)
-
-### 4.1 Cookie Banner
-
-Risk: banner blocks clicks/hover.
-Test setup:
-
-- Detect and accept cookie banner at start of test, if present.
-- If banner is not present, continue (test should not fail).
-
-### 4.2 Multiple Languages
-
-Risk: menu structure/labels change per locale.
-Test setup:
-
-- Run menu tests in at least 2 languages.
-- Ensure language switching does not break menu layout/navigation.
-
-### 4.3 Desktop vs Mobile
-
-Risk: menu behavior differs:
-
-- Desktop uses hover mega menu
-- Mobile uses hamburger menu + tap to expand
-  Test setup:
-- Separate test flows per viewport/device
-- Prioritize Mobile Safari behavior
-
-### 4.4 Main Menu + Sub Menu
-
-Risk: sub-menu can break due to UI overlay or z-index issues.
-Test setup:
-
-- Validate that sub-menu becomes visible
-- Validate at least one representative submenu link is clickable and navigates correctly
-
-### 4.5 Search
-
-Risk: search icon not clickable / search overlay broken.
-Test setup:
-
-- Search icon visible
-- Search input appears after click
-- Basic query returns results page or suggestion list
-
----
-
-## 5. TEXT STABILITY & LOCATOR STRATEGY
+## 3. TEXT STABILITY & LOCATOR STRATEGY
 
 Menu labels, category names, and promotional text may change over time due to:
 
@@ -175,7 +99,7 @@ This ensures the menu test remains stable and meaningful even when UI wording ch
 
 ---
 
-## 6. TEST DESIGN APPROACH (Not Testing Everything)
+## 4. TEST DESIGN APPROACH (Not Testing Everything)
 
 This assessment does not require testing every menu link.
 Instead, I used a **risk-based sampling approach**, focusing on validating the most critical navigation behaviors that would impact a user’s ability to browse products.
@@ -196,7 +120,7 @@ This approach confirms that the primary navigation mechanism works end-to-end wh
 
 ---
 
-## 7. SUCCESS CRITERIA
+## 5. SUCCESS CRITERIA
 
 The test is considered successful when the following conditions are met:
 
